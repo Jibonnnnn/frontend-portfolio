@@ -1,0 +1,80 @@
+/* Design tokens. Dark is the default; light is applied via [data-theme="light"]. */
+:root {
+  color-scheme: dark;
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --bg: #0b0c12;
+  --bg-elev: #0f111a;
+  --surface: #13151f;
+  --surface-2: #1b1e2b;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+
+  --text: #eceef5;
+  --text-soft: #c9cde0;
+  --muted: #a0a6ba;
+
+  --accent: #9a8cff;
+  --accent-solid: #6d5cf0;
+  --accent-2: #4fd1e8;
+  --accent-tint: rgba(139, 123, 255, 0.14);
+  --grad-text: linear-gradient(100deg, #a89bff 0%, #4fd1e8 100%);
+
+  --danger: #ff8795;
+  --danger-tint: rgba(255, 120, 140, 0.1);
+  --success: #5be3a4;
+  --success-tint: rgba(91, 227, 164, 0.12);
+
+  --glow-a: rgba(124, 108, 255, 0.42);
+  --glow-b: rgba(79, 209, 232, 0.17);
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 160ms;
+  --t-med: 300ms;
+
+  --gutter: clamp(1rem, 4.5vw, 2rem);
+  --header-space: 6.75rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f6fb;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eeeef8;
+  --border: rgba(20, 21, 40, 0.1);
+  --border-strong: rgba(20, 21, 40, 0.2);
+
+  --text: #14151f;
+  --text-soft: #2c2f42;
+  --muted: #545a70;
+
+  --accent: #5b45e6;
+  --accent-solid: #5b45e6;
+  --accent-2: #07758a;
+  --accent-tint: rgba(91, 69, 230, 0.09);
+  --grad-text: linear-gradient(100deg, #5b45e6 0%, #07758a 100%);
+
+  --danger: #c0243a;
+  --danger-tint: rgba(192, 36, 58, 0.07);
+  --success: #0b7a4d;
+  --success-tint: rgba(11, 122, 77, 0.09);
+
+  --glow-a: rgba(124, 108, 255, 0.26);
+  --glow-b: rgba(79, 209, 232, 0.24);
+  --grid-line: rgba(20, 21, 40, 0.055);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 16px 36px -24px rgba(40, 40, 90, 0.35);
+  --shadow-float: 0 24px 60px -30px rgba(40, 40, 90, 0.45);
+}
