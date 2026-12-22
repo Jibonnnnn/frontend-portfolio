@@ -77,6 +77,20 @@ describe('normalizeProject', () => {
     expect(project.skillIds).toEqual([3, 7])
   })
 
+  it('keeps backend-relative upload paths instead of silently dropping them', () => {
+    const project = normalizeProject({
+      id: 10,
+      title: 'Portfolio',
+      slug: 'portfolio',
+      thumbnailUrl: '/uploads/thumb.png',
+      images: ['/uploads/1.png', '//evil.example.com/x.png', 'https://example.com/2.png'],
+    })
+
+    // VITE_API_BASE_URL is unset in tests, so relative paths stay root-relative.
+    expect(project.thumbnailUrl).toBe('/uploads/thumb.png')
+    expect(project.images).toEqual(['/uploads/1.png', 'https://example.com/2.png'])
+  })
+
   it('defaults the new fields when the API omits them', () => {
     const project = normalizeProject({ id: 1, title: 'Plain' })
     expect(project.slug).toBe('')

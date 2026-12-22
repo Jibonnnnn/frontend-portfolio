@@ -79,16 +79,23 @@ function toList(value) {
   return []
 }
 
-// Only absolute http(s) URLs are safe to render as links; anything else is dropped.
+// Only absolute http(s) URLs and same-origin absolute paths are safe to render;
+// anything else (javascript:, protocol-relative, ...) is dropped. The backend
+// serves uploads as "/uploads/<file>", so root-relative paths are resolved
+// against the API origin — without this they silently vanish in production.
 function safeUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return ''
+  const trimmed = value.trim()
+  if (trimmed.startsWith('//')) return ''
+  if (trimmed.startsWith('/')) return `${API}${trimmed}`
   try {
-    const url = new URL(value.trim())
-    return url.protocol === 'http:' || url.protocol === 'https:' ? value.trim() : ''
+    const url = new URL(trimmed)
+    return url.protocol === 'http:' || url.protocol === 'https:' ? trimmed : ''
   } catch {
     return ''
   }
 }
+
 
 function safeUrls(value) {
   return Array.isArray(value) ? value.map(safeUrl).filter(Boolean) : []
@@ -254,7 +261,9 @@ export async function getProfile(signal) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new ApiError('The server returned profile data in an unexpected format.')
   }
-  return data
+  // Backend-relative photo paths ("/uploads/...") must resolve to the API
+  // origin, or they break when the site and API live on different origins.
+  return { ...data, photoUrl: safeUrl(data.photoUrl) }
 }
 
 export async function getMessages(signal) {
